@@ -38,7 +38,46 @@ def auth_user(login):
                   'JOIN roles r on u.id_role = r.id '
                   'WHERE u.login = %s',
                   (login,))
+def get_manufacturers():
+    rows = db.all('SELECT name FROM manufacturers')
+    return [row['name'] for row in rows]
+
+def get_categories():
+    rows = db.all("SELECT name FROM categories")
+    return [r["name"] for r in rows]
+
+def get_products(search="", manufacturer="Все",
+                 category="Все", sort_col="price", sort_dir="asc"):
+    sql = (
+        "SELECT p.id, c.name, sc.name, p.image_path, p.name, m.name, p.description, p.compound, p.price, "
+        "SUM(s.amount) as amount "
+        "FROM stock_items s "
+        "JOIN products p on p.id = s.id_product "
+        "JOIN categories c on c.id = p.id_category "
+        "JOIN sub_category sc on sc.id = p.id_sub_category "
+        "JOIN manufacturers m on m.id = p.id_manufacturer "
+        "GROUP BY p.name "
+    )
+    # params = []
+    # if search:
+    #     like = f"%{search}%"
+    #     sql += " AND (p.name LIKE %s OR p.article LIKE %s)"
+    #     params += [like, like]
+    # if manufacturer != "Все":
+    #     sql += " AND m.manufacturer = %s"
+    #     params.append(manufacturer)
+    # if category != "Все":
+    #     sql += " AND c.category = %s"
+    #     params.append(category)
+    # allowed = {"price", "name", "count", "discount"}
+    # col = sort_col if sort_col in allowed else "price"
+    # direction = "desc" if sort_dir == "desc" else "asc"
+    # sql += f" ORDER BY p.{col} {direction}, p.id ASC"
+    return db.all(sql)
 
 if __name__ == '__main__':
     result = auth_user('isivanov')
     print(result)
+    print(get_manufacturers())
+    print(get_categories())
+    print(get_products())

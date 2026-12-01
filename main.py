@@ -4,6 +4,12 @@ from PyQt6.QtWidgets import QWidget, QApplication, QMessageBox
 from PyQt6.uic import loadUi
 from database_config import *
 
+
+class Catalog:
+    def __init__(self):
+        pass
+
+
 class Auth(QWidget):
     def __init__(self):
         super().__init__()
