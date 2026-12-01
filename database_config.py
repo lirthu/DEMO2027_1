@@ -49,35 +49,42 @@ def get_categories():
 def get_products(search="", manufacturer="Все",
                  category="Все", sort_col="price", sort_dir="asc"):
     sql = (
-        "SELECT p.id, c.name, sc.name, p.image_path, p.name, m.name, p.description, p.compound, p.price, "
-        "SUM(s.amount) as amount "
-        "FROM stock_items s "
-        "JOIN products p on p.id = s.id_product "
-        "JOIN categories c on c.id = p.id_category "
-        "JOIN sub_category sc on sc.id = p.id_sub_category "
-        "JOIN manufacturers m on m.id = p.id_manufacturer "
-        "GROUP BY p.name "
+        'SELECT p.id, p.name, p.description, p.image_path, c.name AS category, '
+        'm.name AS manufacturer, p.price_for_one, p.compound, '
+        'SUM(s.amount) AS total_amount '
+        'FROM products p '
+        'JOIN categories c ON p.id_category = c.id '
+        'JOIN manufacturers m ON p.id_manufacturer = m.id '
+        'LEFT JOIN stock_items s ON p.id = s.id_product '
+        'WHERE 1=1'
     )
-    # params = []
-    # if search:
-    #     like = f"%{search}%"
-    #     sql += " AND (p.name LIKE %s OR p.article LIKE %s)"
-    #     params += [like, like]
-    # if manufacturer != "Все":
-    #     sql += " AND m.manufacturer = %s"
-    #     params.append(manufacturer)
-    # if category != "Все":
-    #     sql += " AND c.category = %s"
-    #     params.append(category)
-    # allowed = {"price", "name", "count", "discount"}
-    # col = sort_col if sort_col in allowed else "price"
-    # direction = "desc" if sort_dir == "desc" else "asc"
-    # sql += f" ORDER BY p.{col} {direction}, p.id ASC"
-    return db.all(sql)
+    params = []
+    if search:
+        like = f"%{search}%"
+        sql += " AND (p.name LIKE %s OR p.description LIKE %s)"
+        params += [like, like]
+    if manufacturer != "Все":
+        sql += " AND m.name = %s"
+        params.append(manufacturer)
+    if category != "Все":
+        sql += " AND c.name = %s"
+        params.append(category)
+
+    sql += " GROUP BY p.id"
+
+    allowed = {
+        "price_for_one": "p.price_for_one",
+        "name": "p.name",
+        "total_amount": "total_amount"
+    }
+    col = allowed.get(sort_col, "p.price_for_one")
+    direction = "DESC" if sort_dir == "desc" else "ASC"
+    sql += f" ORDER BY {col} {direction}, p.id ASC"
+    return db.all(sql, params)
 
 if __name__ == '__main__':
     result = auth_user('isivanov')
-    print(result)
-    print(get_manufacturers())
-    print(get_categories())
+    # print(result)
+    # print(get_manufacturers())
+    # print(get_categories())
     print(get_products())
