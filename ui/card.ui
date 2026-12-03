@@ -13,6 +13,13 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">#Form {
+    background-color: #FFFFFF;
+    border: 1px solid #B0B0B0;
+    border-radius: 6px;
+}</string>
+  </property>
   <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,4,1">
    <item>
     <widget class="QLabel" name="lbl_photo">
@@ -48,8 +55,8 @@
     <layout class="QVBoxLayout" name="verticalLayout_2">
      <item>
       <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="label">
+       <item alignment="Qt::AlignRight">
+        <widget class="QLabel" name="lbl_manuf">
          <property name="font">
           <font>
            <pointsize>11</pointsize>
@@ -60,8 +67,8 @@
          </property>
         </widget>
        </item>
-       <item>
-        <widget class="QLabel" name="label_2">
+       <item alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="lbl_name">
          <property name="font">
           <font>
            <pointsize>11</pointsize>
@@ -77,7 +84,7 @@
      <item>
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
-        <widget class="QLabel" name="label_4">
+        <widget class="QLabel" name="lbl_cat">
          <property name="font">
           <font>
            <pointsize>11</pointsize>
@@ -89,7 +96,7 @@
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="label_5">
+        <widget class="QLabel" name="lbl_amount">
          <property name="font">
           <font>
            <pointsize>11</pointsize>
@@ -101,7 +108,7 @@
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="label_6">
+        <widget class="QLabel" name="lbl_comp">
          <property name="font">
           <font>
            <pointsize>11</pointsize>
@@ -110,6 +117,9 @@
          <property name="text">
           <string>Состав</string>
          </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
         </widget>
        </item>
       </layout>
@@ -117,7 +127,7 @@
     </layout>
    </item>
    <item>
-    <widget class="QLabel" name="label_3">
+    <widget class="QLabel" name="lbl_price">
      <property name="font">
       <font>
        <pointsize>11</pointsize>
@@ -125,6 +135,9 @@
      </property>
      <property name="text">
       <string>Цена</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
      </property>
     </widget>
    </item>
