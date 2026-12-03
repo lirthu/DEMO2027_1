@@ -5,7 +5,7 @@ from PyQt6 import uic
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap, QIcon
 from PyQt6.QtWidgets import (
-    QWidget, QFileDialog, QVBoxLayout,
+    QWidget, QVBoxLayout,
     QApplication, QMessageBox
 )
 from database_config import *
@@ -14,12 +14,14 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 UI = os.path.join(BASE, "ui")
 PHOTOS = os.path.join(BASE, "photos")
 
+
 def photo_path(name):
     if name:
         full2 = os.path.join(PHOTOS, os.path.basename(name))
         if os.path.exists(full2):
             return full2
     return os.path.join(PHOTOS, "picture.png")
+
 
 def load_ui(name, target=None):
     path = os.path.join(UI, name)
@@ -70,7 +72,6 @@ class Catalog(QWidget):
             self.box_sort.currentIndexChanged.connect(self.load)
 
         self.load()
-
 
     def _filters(self):
         search = self.line_search.text() if hasattr(self, "line_search") else ""
@@ -186,6 +187,7 @@ class Manager(Catalog):
         super().__init__()
         if user:
             self.lbl_name.setText(f"{user['surname']} {user['name']} {user['patronymic']}")
+
 
 class Admin(Catalog):
     def __init__(self, user=None):

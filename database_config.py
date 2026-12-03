@@ -39,9 +39,11 @@ def auth_user(login):
                   'WHERE u.login = %s',
                   (login,))
 
+
 def get_categories():
     rows = db.all("SELECT name FROM categories")
     return [r["name"] for r in rows]
+
 
 def get_products(search="", category="Все категории", sort_col="price", sort_dir="asc"):
     sql = (
@@ -76,6 +78,7 @@ def get_products(search="", category="Все категории", sort_col="pric
     sql += f" ORDER BY {col} {direction}, p.id ASC"
     return db.all(sql, params)
 
+
 def get_ordered_last_month():
     rows = db.all(
         'SELECT DISTINCT si.id_product '
@@ -86,6 +89,7 @@ def get_ordered_last_month():
         'AND YEAR(o.date_created) = YEAR(CURRENT_DATE - INTERVAL 1 MONTH)'
     )
     return {r['id_product'] for r in rows}
+
 
 if __name__ == '__main__':
     result = auth_user('isivanov')
