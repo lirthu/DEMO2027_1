@@ -45,7 +45,7 @@ def get_categories():
     return [r["name"] for r in rows]
 
 
-def get_products(search="", category="Все категории", sort_col="price", sort_dir="asc"):
+def get_products(search="", category="Все категории", sort_col=None, sort_dir="asc"):
     sql = (
         'SELECT p.id, p.name, p.description, p.image_path, c.name AS category, '
         'm.name AS manufacturer, p.price_for_one, p.compound, '
@@ -73,9 +73,12 @@ def get_products(search="", category="Все категории", sort_col="pric
         "name": "p.name",
         "total_amount": "total_amount"
     }
-    col = allowed.get(sort_col, "p.price_for_one")
-    direction = "DESC" if sort_dir == "desc" else "ASC"
-    sql += f" ORDER BY {col} {direction}, p.id ASC"
+    if sort_col in allowed:
+        col = allowed[sort_col]
+        direction = "DESC" if sort_dir == "desc" else "ASC"
+        sql += f" ORDER BY {col} {direction}, p.id ASC"
+    else:
+        sql += " ORDER BY p.id ASC"
     return db.all(sql, params)
 
 

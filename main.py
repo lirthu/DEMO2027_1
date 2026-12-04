@@ -64,6 +64,7 @@ class Catalog(QWidget):
             self.box_cat.currentTextChanged.connect(self.load)
 
             self.box_sort.addItems([
+                "Все фильтры",
                 "По возрастанию цены",
                 "По убыванию цены"
             ])
@@ -76,10 +77,10 @@ class Catalog(QWidget):
     def _filters(self):
         search = self.line_search.text() if hasattr(self, "line_search") else ""
         cat = (self.box_cat.currentText() if hasattr(self, "box_cat") else "") or "Все категории"
-        sort_map = {0: ("price_for_one", "asc"), 1: ("price_for_one", "desc")}
+        sort_map = {0: (None, None), 1: ("price_for_one", "asc"), 2: ("price_for_one", "desc")}
         col, direction = sort_map.get(
             self.box_sort.currentIndex() if hasattr(self, "box_sort") else 0,
-            ("price", "asc")
+            (None, None)
         )
         return search, cat, col, direction
 
@@ -112,6 +113,12 @@ class Catalog(QWidget):
 
             amount = p.get("total_amount") or 0
             card.lbl_amount.setText(f"На складе: {amount}")
+
+            if amount > 5:
+                card.lbl_amount.setText(f"На складе: Много")
+
+            if amount < 5:
+                card.lbl_amount.setText(f"На складе: Мало")
 
             if amount <= 3:
                 card.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
