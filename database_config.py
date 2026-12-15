@@ -45,11 +45,19 @@ def get_categories():
     return [r["name"] for r in rows]
 
 
-def get_products(search="", category="Все категории", sort_col=None, sort_dir="asc"):
+def get_products(search="", category="Все категории", only_discount=False, sort_col=None, sort_dir="asc"):
     sql = (
         'SELECT p.id, p.name, p.description, p.image_path, c.name AS category, '
-        'm.name AS manufacturer, p.price_for_one, p.compound, '
-        'SUM(s.amount) AS total_amount '
+        'm.name AS manufacturer, p.price_for_one, p.compound, p.last_order_date, '
+        'SUM(s.amount) AS total_amount, '
+        'CASE '
+        '   WHEN p.last_order_date IS NULL OR p.last_order_date <= DATE_SUB(CURDATE(), INTERVAL 1 MONTH) '
+        '   THEN 1 ELSE 0 '
+        'END AS has_discount, '
+        'CASE '
+        '   WHEN p.last_order_date IS NULL OR p.last_order_date <= DATE_SUB(CURDATE(), INTERVAL 1 MONTH) '
+        '   THEN p.price_for_one * 0.75 ELSE p.price_for_one '
+        'END AS final_price '
         'FROM products p '
         'LEFT JOIN categories c ON p.id_category = c.id '
         'LEFT JOIN manufacturers m ON p.id_manufacturer = m.id '
@@ -66,12 +74,16 @@ def get_products(search="", category="Все категории", sort_col=None,
         sql += " AND c.name = %s"
         params.append(category)
 
+    if only_discount:
+        sql += " AND (p.last_order_date IS NULL OR p.last_order_date <= DATE_SUB(CURDATE(), INTERVAL 1 MONTH))"
+
     sql += " GROUP BY p.id"
 
     allowed = {
-        "price_for_one": "p.price_for_one",
+        "price_for_one": "final_price",
         "name": "p.name",
-        "total_amount": "total_amount"
+        "total_amount": "total_amount",
+        "has_discount": "has_discount"
     }
     if sort_col in allowed:
         col = allowed[sort_col]
@@ -80,18 +92,6 @@ def get_products(search="", category="Все категории", sort_col=None,
     else:
         sql += " ORDER BY p.id ASC"
     return db.all(sql, params)
-
-
-def get_ordered_last_month():
-    rows = db.all(
-        'SELECT DISTINCT si.id_product '
-        'FROM order_compounds oc '
-        'JOIN orders o ON oc.id_order = o.id '
-        'JOIN stock_items si ON oc.id_stock = si.id '
-        'WHERE MONTH(o.date_created) = MONTH(CURRENT_DATE - INTERVAL 1 MONTH) '
-        'AND YEAR(o.date_created) = YEAR(CURRENT_DATE - INTERVAL 1 MONTH)'
-    )
-    return {r['id_product'] for r in rows}
 
 
 if __name__ == '__main__':

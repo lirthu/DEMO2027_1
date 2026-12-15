@@ -77,12 +77,19 @@ class Catalog(QWidget):
     def _filters(self):
         search = self.line_search.text() if hasattr(self, "line_search") else ""
         cat = (self.box_cat.currentText() if hasattr(self, "box_cat") else "") or "Все категории"
-        sort_map = {0: (None, None), 1: ("price_for_one", "asc"), 2: ("price_for_one", "desc")}
-        col, direction = sort_map.get(
-            self.box_sort.currentIndex() if hasattr(self, "box_sort") else 0,
-            (None, None)
-        )
-        return search, cat, col, direction
+
+        sort_idx = self.box_sort.currentIndex() if hasattr(self, "box_sort") else 0
+        only_discount = (sort_idx == 3)
+
+        sort_map = {
+            0: (None, None),
+            1: ("price_for_one", "asc"),
+            2: ("price_for_one", "desc"),
+            3: (None, None)
+        }
+        col, direction = sort_map.get(sort_idx, (None, None))
+
+        return search, cat, only_discount, col, direction
 
     def _clear(self):
         layout = self.scrollWidget.layout()
@@ -99,33 +106,30 @@ class Catalog(QWidget):
 
     def load(self):
         data = get_products(*self._filters())
-        ordered_ids = get_ordered_last_month()
         layout = self._clear()
         for p in data:
             card = load_ui("card.ui")
-            card.lbl_photo.setPixmap(QPixmap(photo_path(p.get("image_path"), )))
+            card.lbl_photo.setPixmap(QPixmap(photo_path(p.get("image_path"))))
             card.lbl_name.setText(p.get("name", ""))
             card.lbl_cat.setText(p.get("category", ""))
             card.lbl_manuf.setText(p.get("manufacturer", ""))
-            card.lbl_price.setText(f"Цена: {p.get('price_for_one', 0):,} ₽".replace(",", " "))
-            card.lbl_amount.setText(f"На складе: {p.get('total_amount', 0)}")
-            card.lbl_comp.setText(f"Состав: {p.get("compound", "")}")
+            card.lbl_comp.setText(f"Состав: {p.get('compound', '')}")
 
             amount = p.get("total_amount") or 0
             card.lbl_amount.setText(f"На складе: {amount}")
 
             if amount > 5:
-                card.lbl_amount.setText(f"На складе: Много")
+                card.lbl_amount.setText("На складе: Много")
 
             if amount < 5:
-                card.lbl_amount.setText(f"На складе: Мало")
+                card.lbl_amount.setText("На складе: Мало")
 
             if amount <= 3:
                 card.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
                 card.setStyleSheet("background-color: #FFCCCC;")
 
             price = p.get("price_for_one") or 0
-            if p["id"] not in ordered_ids:
+            if p.get("has_discount"):
                 new_price = price * 0.75
                 card.lbl_price.setText(
                     f"Цена: <s>{price:,.2f} ₽</s><br><b>{new_price:,.2f} ₽</b>".replace(",", " ")
