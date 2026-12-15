@@ -72,6 +72,11 @@
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>ln_login</tabstop>
+  <tabstop>login_btn</tabstop>
+  <tabstop>guest_btn</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
