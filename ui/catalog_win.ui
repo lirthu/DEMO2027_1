@@ -66,6 +66,13 @@
       </spacer>
      </item>
      <item>
+      <widget class="QPushButton" name="btn_orders">
+       <property name="text">
+        <string>Заказы</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QPushButton" name="btn_cart">
        <property name="text">
         <string>Корзина</string>

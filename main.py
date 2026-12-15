@@ -39,9 +39,12 @@ class Catalog(QWidget):
         self.lbl_name.setText("Гость")
         self.btn_login.clicked.connect(self.open_auth)
         self.add_item_btn.hide()
+        self.btn_orders.hide()
 
+        is_manager_admin = isinstance(self, (Manager, Admin))
         is_client = isinstance(self, Client)
         self.btn_cart.setVisible(is_client)
+        self.btn_orders.setVisible(is_manager_admin)
         if is_client:
             self.btn_cart.clicked.connect(self.open_cart)
 
