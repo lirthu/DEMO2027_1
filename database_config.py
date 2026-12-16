@@ -175,6 +175,7 @@ def checkout_order(order_id, rows):
         )
     db.exec('UPDATE orders SET date_created = CURDATE() WHERE id = %s', (order_id,))
 
+
 def get_all_orders():
     sql = (
         'SELECT o.id, o.date_created, '
@@ -263,7 +264,6 @@ def delete_order_full(order_id):
         db.exec('UPDATE stock_items SET amount = amount + %s WHERE id = %s', (item['count'], item['id_stock']))
     db.exec('DELETE FROM order_compounds WHERE id_order = %s', (order_id,))
     db.exec('DELETE FROM orders WHERE id = %s', (order_id,))
-
 
 
 if __name__ == '__main__':

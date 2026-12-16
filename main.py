@@ -3,7 +3,7 @@ import sys
 
 from PyQt6 import uic
 from PyQt6.QtCore import Qt, QDate
-from PyQt6.QtGui import QPixmap, QIcon
+from PyQt6.QtGui import QPixmap, QIcon, QMovie
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QScrollArea, QLineEdit, QFrame, QApplication, QMessageBox
@@ -21,7 +21,18 @@ def photo_path(name):
         full2 = os.path.join(PHOTOS, os.path.basename(name))
         if os.path.exists(full2):
             return full2
-    return os.path.join(PHOTOS, "picture.png")
+    return os.path.join(PHOTOS, "gif.gif")
+
+
+def set_product_image(label, image_name):
+    path = photo_path(image_name)
+    if path.lower().endswith(".gif"):
+        movie = QMovie(path)
+        label.setMovie(movie)
+        label.movie_ref = movie
+        movie.start()
+    else:
+        label.setPixmap(QPixmap(path))
 
 
 def load_ui(name, target=None):
@@ -129,7 +140,7 @@ class Catalog(QWidget):
         layout = self._clear()
         for p in data:
             card = load_ui("card.ui")
-            card.lbl_photo.setPixmap(QPixmap(photo_path(p.get("image_path"))))
+            set_product_image(card.lbl_photo, p.get("image_path"))
             card.lbl_name.setText(p.get("name", ""))
             card.lbl_cat.setText(p.get("category", ""))
             card.lbl_manuf.setText(p.get("manufacturer", ""))
