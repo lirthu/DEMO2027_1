@@ -165,17 +165,14 @@ def remove_cart_item(compound_id, order_id):
 
 def checkout_order(order_id, rows):
     for r in rows:
-        # 1. Обновляем выбранный размер и количество в составе заказа
         db.exec(
             'UPDATE order_compounds SET id_stock = %s, count = %s WHERE id = %s',
             (r['id_stock'], r['count'], r['compound_id'])
         )
-        # 2. Списываем остаток со склада
         db.exec(
             'UPDATE stock_items SET amount = amount - %s WHERE id = %s',
             (r['count'], r['id_stock'])
         )
-    # 3. Проставляем дату заказа (сработает ваш триггер)
     db.exec('UPDATE orders SET date_created = CURDATE() WHERE id = %s', (order_id,))
 
 
