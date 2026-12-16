@@ -18,6 +18,11 @@
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
       <widget class="QLabel" name="label">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>Заказы</string>
        </property>
@@ -25,6 +30,11 @@
      </item>
      <item>
       <spacer name="horizontalSpacer">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="orientation">
         <enum>Qt::Horizontal</enum>
        </property>
@@ -38,6 +48,11 @@
      </item>
      <item>
       <widget class="QPushButton" name="btn_add">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>Добавить</string>
        </property>
@@ -45,6 +60,11 @@
      </item>
      <item>
       <widget class="QPushButton" name="btn_edt">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>Редактировать</string>
        </property>
@@ -52,6 +72,11 @@
      </item>
      <item>
       <widget class="QPushButton" name="btn_del">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>Удалить</string>
        </property>
@@ -59,6 +84,11 @@
      </item>
      <item>
       <widget class="QPushButton" name="btn_back">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>Назад</string>
        </property>
@@ -68,6 +98,11 @@
    </item>
    <item>
     <widget class="QScrollArea" name="scrollArea">
+     <property name="font">
+      <font>
+       <pointsize>12</pointsize>
+      </font>
+     </property>
      <property name="widgetResizable">
       <bool>true</bool>
      </property>
@@ -76,8 +111,8 @@
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>886</width>
-        <height>560</height>
+        <width>880</width>
+        <height>545</height>
        </rect>
       </property>
      </widget>
